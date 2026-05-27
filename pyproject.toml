@@ -3,30 +3,72 @@ name = "enhancement-geometry"
 version = "0.2.4"
 description = "Generate 3D-printable voronoi shell geometry from parametric inputs."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Livia Zaharia", email = "liviazaharia2020@gmail.com" },
     { name = "Anton Kulaga", email = "antonkulaga@gmail.com" },
     { name = "Newton Winter", email = "isoutthere@gmail.com" }
 ]
 requires-python = ">=3.13"
+keywords = ["voronoi", "3d-printing", "geometry", "pyvista", "stl", "parametric"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
 dependencies = [
-    "compas>=2.15.1",
-    "jupyterlab>=4.5.6",
     "numpy>=2.4.3",
     "pymeshfix>=0.18.1",
-    "pythreejs>=2.4.2",
     "pyvista>=0.48.4",
     "scipy>=1.17.1",
     "shapely>=2.1.2",
-    "trame>=3.13.2",
-    "trame-vtk>=2.11.8",
-    "trame-vuetify>=3.2.2",
     "trimesh>=4.12.2",
     "typer>=0.26.2",
 ]
 
+[project.optional-dependencies]
+notebook = [
+    "jupyterlab>=4.5.6",
+    "pythreejs>=2.4.2",
+    "trame>=3.13.2",
+    "trame-vtk>=2.11.8",
+    "trame-vuetify>=3.2.2",
+]
+compas = [
+    "compas>=2.15.1",
+]
+all = [
+    "jupyterlab>=4.5.6",
+    "pythreejs>=2.4.2",
+    "trame>=3.13.2",
+    "trame-vtk>=2.11.8",
+    "trame-vuetify>=3.2.2",
+    "compas>=2.15.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/longevity-genie/enhancement-geometry"
+Documentation = "https://github.com/longevity-genie/enhancement-geometry/blob/main/docs/README.md"
+Repository = "https://github.com/longevity-genie/enhancement-geometry"
+Issues = "https://github.com/longevity-genie/enhancement-geometry/issues"
+
 [project.scripts]
 materialize = "enhancement_geometry.cli:main"
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.5.6",
+    "compas>=2.15.1",
+    "pythreejs>=2.4.2",
+    "trame>=3.13.2",
+    "trame-vtk>=2.11.8",
+    "trame-vuetify>=3.2.2",
+]
 
 [build-system]
 requires = ["uv_build>=0.10.0,<0.11.0"]

@@ -11,17 +11,32 @@ Generate **3D-printable voronoi shell geometry** from parametric inputs. Each ru
 | **[docs/PERFORMANCE.md](docs/PERFORMANCE.md)** | Pipeline profiling and performance optimisations |
 | **[AGENTS.md](AGENTS.md)** | Cursor agent preferences and workspace conventions |
 
+## Install
+
+```bash
+# From PyPI (CLI + library)
+pip install enhancement-geometry
+
+# With notebook / interactive viewer extras
+pip install "enhancement-geometry[notebook]"
+
+# From source (development)
+git clone https://github.com/longevity-genie/enhancement-geometry.git
+cd enhancement-geometry
+uv sync
+```
+
 ## Quick start
 
 ```bash
-# Install dependencies
-uv sync
-
 # Run with default data files
-uv run materialize generate
+materialize generate
 
 # Run without interactive viewer
-uv run materialize generate --no-viewer
+materialize generate --no-viewer
+
+# When developing from source, prefix commands with `uv run`
+uv run materialize generate
 ```
 
 ## Pipeline

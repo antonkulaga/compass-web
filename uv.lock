@@ -529,36 +529,77 @@ name = "enhancement-geometry"
 version = "0.2.4"
 source = { editable = "." }
 dependencies = [
-    { name = "compas" },
-    { name = "jupyterlab" },
     { name = "numpy" },
     { name = "pymeshfix" },
-    { name = "pythreejs" },
     { name = "pyvista" },
     { name = "scipy" },
     { name = "shapely" },
-    { name = "trame" },
-    { name = "trame-vtk" },
-    { name = "trame-vuetify" },
     { name = "trimesh" },
     { name = "typer" },
 ]
 
+[package.optional-dependencies]
+all = [
+    { name = "compas" },
+    { name = "jupyterlab" },
+    { name = "pythreejs" },
+    { name = "trame" },
+    { name = "trame-vtk" },
+    { name = "trame-vuetify" },
+]
+compas = [
+    { name = "compas" },
+]
+notebook = [
+    { name = "jupyterlab" },
+    { name = "pythreejs" },
+    { name = "trame" },
+    { name = "trame-vtk" },
+    { name = "trame-vuetify" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "compas" },
+    { name = "jupyterlab" },
+    { name = "pythreejs" },
+    { name = "trame" },
+    { name = "trame-vtk" },
+    { name = "trame-vuetify" },
+]
+
 [package.metadata]
 requires-dist = [
-    { name = "compas", specifier = ">=2.15.1" },
-    { name = "jupyterlab", specifier = ">=4.5.6" },
+    { name = "compas", marker = "extra == 'all'", specifier = ">=2.15.1" },
+    { name = "compas", marker = "extra == 'compas'", specifier = ">=2.15.1" },
+    { name = "jupyterlab", marker = "extra == 'all'", specifier = ">=4.5.6" },
+    { name = "jupyterlab", marker = "extra == 'notebook'", specifier = ">=4.5.6" },
     { name = "numpy", specifier = ">=2.4.3" },
     { name = "pymeshfix", specifier = ">=0.18.1" },
-    { name = "pythreejs", specifier = ">=2.4.2" },
+    { name = "pythreejs", marker = "extra == 'all'", specifier = ">=2.4.2" },
+    { name = "pythreejs", marker = "extra == 'notebook'", specifier = ">=2.4.2" },
     { name = "pyvista", specifier = ">=0.48.4" },
     { name = "scipy", specifier = ">=1.17.1" },
     { name = "shapely", specifier = ">=2.1.2" },
+    { name = "trame", marker = "extra == 'all'", specifier = ">=3.13.2" },
+    { name = "trame", marker = "extra == 'notebook'", specifier = ">=3.13.2" },
+    { name = "trame-vtk", marker = "extra == 'all'", specifier = ">=2.11.8" },
+    { name = "trame-vtk", marker = "extra == 'notebook'", specifier = ">=2.11.8" },
+    { name = "trame-vuetify", marker = "extra == 'all'", specifier = ">=3.2.2" },
+    { name = "trame-vuetify", marker = "extra == 'notebook'", specifier = ">=3.2.2" },
+    { name = "trimesh", specifier = ">=4.12.2" },
+    { name = "typer", specifier = ">=0.26.2" },
+]
+provides-extras = ["notebook", "compas", "all"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "compas", specifier = ">=2.15.1" },
+    { name = "jupyterlab", specifier = ">=4.5.6" },
+    { name = "pythreejs", specifier = ">=2.4.2" },
     { name = "trame", specifier = ">=3.13.2" },
     { name = "trame-vtk", specifier = ">=2.11.8" },
     { name = "trame-vuetify", specifier = ">=3.2.2" },
-    { name = "trimesh", specifier = ">=4.12.2" },
-    { name = "typer", specifier = ">=0.26.2" },
 ]
 
 [[package]]
