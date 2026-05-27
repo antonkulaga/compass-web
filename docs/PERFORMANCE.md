@@ -1,5 +1,7 @@
 # Pipeline Performance Optimisations
 
+See also: [Documentation index](README.md) · [API reference](API.md) · [Project README](../README.md)
+
 ## Context
 
 Two commits added new post-processing passes (cross-polyline intersection
@@ -35,7 +37,7 @@ the compact/rebuild stage.
 
 ## Optimisation 1 — Replace brute-force crossing detection with Shapely STRtree
 
-**File**: `src/compass_web/lofted_surface_voronoi.py`  
+**File**: `src/enhancement_geometry/lofted_surface_voronoi.py`  
 **Function**: `_find_cross_polyline_intersections`
 
 ### Before
@@ -135,7 +137,7 @@ def _distances_points_to_segments(
 
 ## Optimisation 4 — Cache the neighbour graph
 
-**File**: `src/compass_web/pipeline.py`  
+**File**: `src/enhancement_geometry/pipeline.py`  
 **Affected functions** (all gained an optional `neighbours` parameter):  
 `align_neighbouring_polylines`, `validate_polyline_surfaces`,
 `fix_polyline_surface_overlaps`, `_resnap_shared_vertices`,

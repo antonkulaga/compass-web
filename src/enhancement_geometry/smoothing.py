@@ -17,7 +17,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, replace
 
-from compass_web.config import MAX_RADIUS, MIN_RADIUS
+from enhancement_geometry.config import MAX_RADIUS, MIN_RADIUS
 
 MAX_CONSECUTIVE_RATIO = 2.5
 TARGET_RATIO = 2.0
@@ -279,7 +279,7 @@ def smooth_radii_and_spacing(
 
 def apply_smoothing_to_config(config: "PipelineConfig") -> tuple["PipelineConfig", SmoothingResult]:
     """Apply smoothing to a PipelineConfig, returning the adjusted config and the result."""
-    from compass_web.config import PipelineConfig
+    from enhancement_geometry.config import PipelineConfig
 
     result = smooth_radii_and_spacing(config.radii, config.z_increment)
     if not result.was_adjusted:

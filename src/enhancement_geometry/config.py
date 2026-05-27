@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
-from compass_web.lofted_surface_voronoi import (
+from enhancement_geometry.lofted_surface_voronoi import (
     LoftedVoronoiConfig,
     VoronoiPointConfig,
     load_generation_config,

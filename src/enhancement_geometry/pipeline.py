@@ -19,8 +19,8 @@ import trimesh
 
 logger = logging.getLogger(__name__)
 
-from compass_web.config import PipelineConfig, SMALL_CELL_EXTRUSION_FACTOR
-from compass_web.lofted_surface_voronoi import (
+from enhancement_geometry.config import PipelineConfig, SMALL_CELL_EXTRUSION_FACTOR
+from enhancement_geometry.lofted_surface_voronoi import (
     _loft_between_polylines,
     _merge_meshes,
     align_loops_and_loft,
@@ -237,7 +237,7 @@ def _extract_plane_edge_loops(
 
     Returns closed polyline arrays suitable for ``_build_cap_from_loop``.
     """
-    from compass_web.lofted_surface_voronoi import (
+    from enhancement_geometry.lofted_surface_voronoi import (
         _extract_polylines, _unique_polyline_points, _close_polyline,
     )
 
@@ -301,7 +301,7 @@ def _build_cap_from_loop(
     tolerance: float,
 ) -> pv.PolyData:
     """Build a triangulated fan-cap from a boundary loop."""
-    from compass_web.lofted_surface_voronoi import _unique_polyline_points, _fan_surface_from_center
+    from enhancement_geometry.lofted_surface_voronoi import _unique_polyline_points, _fan_surface_from_center
     unique = _unique_polyline_points(loop, tolerance)
     if len(unique) < 3:
         return pv.PolyData()
@@ -464,7 +464,7 @@ def run_pipeline(
     import vtk as _vtk
     _vtk.vtkObject.GlobalWarningDisplayOff()
 
-    from compass_web.smoothing import apply_smoothing_to_config
+    from enhancement_geometry.smoothing import apply_smoothing_to_config
 
     smoothing = None
     if apply_smoothing:

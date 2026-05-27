@@ -1,6 +1,6 @@
-"""compass-web: 3D-printable voronoi shell geometry generator."""
+"""enhancement-geometry: 3D-printable voronoi shell geometry generator."""
 
-from compass_web.config import (
+from enhancement_geometry.config import (
     PipelineConfig,
     load_pipeline_config,
     load_pipeline_config_from_saved,
@@ -8,7 +8,7 @@ from compass_web.config import (
     list_saved_configs,
     validate_geometry_limits,
 )
-from compass_web.lofted_surface_voronoi import (
+from enhancement_geometry.lofted_surface_voronoi import (
     align_neighbouring_polylines,
     compact_polyline_shapes,
     default_snap_tolerance,
@@ -17,7 +17,7 @@ from compass_web.lofted_surface_voronoi import (
     point_distance_to_mesh_surface,
     validate_polyline_surfaces,
 )
-from compass_web.pipeline import (
+from enhancement_geometry.pipeline import (
     PipelineResult,
     build_export_trimesh,
     export_stl,
@@ -25,7 +25,7 @@ from compass_web.pipeline import (
     run_pipeline,
     run_pipeline_with_retry,
 )
-from compass_web.smoothing import (
+from enhancement_geometry.smoothing import (
     SmoothingResult,
     smooth_radii_and_spacing,
     apply_smoothing_to_config,

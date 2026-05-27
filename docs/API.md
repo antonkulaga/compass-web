@@ -1,6 +1,8 @@
-# compass-web API Reference
+# enhancement-geometry API Reference
 
-Complete function and usage reference for all public symbols in the `compass_web` library.
+Complete function and usage reference for all public symbols in the `enhancement_geometry` library.
+
+See also: [Documentation index](README.md) · [Project README](../README.md) · [Performance notes](PERFORMANCE.md)
 
 ---
 
@@ -8,11 +10,11 @@ Complete function and usage reference for all public symbols in the `compass_web
 
 - [Module Overview](#module-overview)
 - [Data Files](#data-files)
-- [compass_web.config](#compass_webconfigpy)
-- [compass_web.smoothing](#compass_websmoothingpy)
-- [compass_web.pipeline](#compass_webpipelinepy)
-- [compass_web.visualization](#compass_webvisualizationpy)
-- [compass_web.lofted_surface_voronoi](#compass_weblofted_surface_voronoipy)
+- [enhancement_geometry.config](#enhancement_geometryconfigpy)
+- [enhancement_geometry.smoothing](#enhancement_geometrysmoothingpy)
+- [enhancement_geometry.pipeline](#enhancement_geometrypipelinepy)
+- [enhancement_geometry.visualization](#enhancement_geometryvisualizationpy)
+- [enhancement_geometry.lofted_surface_voronoi](#enhancement_geometrylofted_surface_voronoipy)
 - [CLI — `materialize`](#cli--materialize)
 - [Config File Format](#config-file-format)
 - [Constants Reference](#constants-reference)
@@ -22,7 +24,7 @@ Complete function and usage reference for all public symbols in the `compass_web
 ## Module Overview
 
 ```
-src/compass_web/
+src/enhancement_geometry/
 ├── config.py                  # PipelineConfig dataclass and JSON I/O
 ├── smoothing.py               # Radii/spacing smoothing to prevent degenerate lofts
 ├── pipeline.py                # End-to-end orchestrated pipeline
@@ -60,7 +62,7 @@ Controls voronoi seed point generation.
 
 ---
 
-## `compass_web/config.py`
+## `enhancement_geometry/config.py`
 
 Pipeline configuration: frozen dataclass, JSON I/O, and geometry limit validation.
 
@@ -153,7 +155,7 @@ Checks that the geometry stays within `MAX_MODEL_SPAN` (150 units) in both width
 Returns `(max_width, max_height)` on success.
 
 ```python
-from compass_web.config import validate_geometry_limits
+from enhancement_geometry.config import validate_geometry_limits
 
 max_w, max_h = validate_geometry_limits((10.0, 20.0, 30.0, 25.0, 20.0, 15.0, 10.0, 12.0), 13.38)
 ```
@@ -176,7 +178,7 @@ def load_pipeline_config(
 Build a `PipelineConfig` from the two standard JSON input files. Reads geometry parameters from `surface_path` and seed parameters from `point_path`. The three keyword arguments can override defaults from the JSON.
 
 ```python
-from compass_web.config import load_pipeline_config
+from enhancement_geometry.config import load_pipeline_config
 
 config = load_pipeline_config(
     "data/lofted_surface_inputs.json",
@@ -198,7 +200,7 @@ def load_pipeline_config_from_saved(path: str | Path) -> PipelineConfig
 Load a `PipelineConfig` from a previously saved config snapshot JSON file (e.g. from `configs/20260407_134445.json`). Handles both old configs (without `circle_resolution`) and new configs (with `z_levels`).
 
 ```python
-from compass_web.config import load_pipeline_config_from_saved
+from enhancement_geometry.config import load_pipeline_config_from_saved
 
 config = load_pipeline_config_from_saved("configs/20260407_134445.json")
 ```
@@ -221,7 +223,7 @@ Serialize a `PipelineConfig` to a timestamped JSON file inside `configs_dir`. Cr
 If `allow_duplicates=False` (default), scans existing files; if an identical config already exists, returns `None` without writing. Returns the `Path` of the file written, or `None` on skip.
 
 ```python
-from compass_web.config import save_pipeline_config
+from enhancement_geometry.config import save_pipeline_config
 
 saved_path = save_pipeline_config(config, "configs")
 if saved_path:
@@ -241,7 +243,7 @@ def list_saved_configs(configs_dir: str | Path) -> list[str]
 Return a sorted list of config stems (filenames without `.json`) from `configs_dir`, newest first (reverse alphabetical by timestamp).
 
 ```python
-from compass_web.config import list_saved_configs
+from enhancement_geometry.config import list_saved_configs
 
 for name in list_saved_configs("configs"):
     print(name)
@@ -249,7 +251,7 @@ for name in list_saved_configs("configs"):
 
 ---
 
-## `compass_web/smoothing.py`
+## `enhancement_geometry/smoothing.py`
 
 Radii and spacing smoothing to prevent steep loft slopes that would produce degenerate voronoi intersections.
 
@@ -314,7 +316,7 @@ Core smoothing algorithm. Runs three passes:
 3. **Height limit loop** — if the total Z span exceeds `HEIGHT_LIMIT_FACTOR × (n-1) × z_increment`, nudges adjusted radii back toward the originals by 2% per round and re-runs passes 1–2.
 
 ```python
-from compass_web.smoothing import smooth_radii_and_spacing
+from enhancement_geometry.smoothing import smooth_radii_and_spacing
 
 result = smooth_radii_and_spacing((8.0, 45.0, 10.0, 12.0, 8.0, 11.0, 9.0, 14.0), 13.38)
 if result.was_adjusted:
@@ -336,14 +338,14 @@ def apply_smoothing_to_config(
 Convenience wrapper: calls `smooth_radii_and_spacing` on `config.radii` and `config.z_increment`, then returns a new frozen `PipelineConfig` with `radii`, `z_increment`, and `z_levels` replaced, plus the `SmoothingResult`. If no adjustment is needed, returns `(config, result)` unchanged.
 
 ```python
-from compass_web.smoothing import apply_smoothing_to_config
+from enhancement_geometry.smoothing import apply_smoothing_to_config
 
 adjusted_config, result = apply_smoothing_to_config(config)
 ```
 
 ---
 
-## `compass_web/pipeline.py`
+## `enhancement_geometry/pipeline.py`
 
 End-to-end voronoi shell pipeline that stitches together geometry, analysis, and export.
 
@@ -413,7 +415,7 @@ Execute the complete voronoi shell pipeline for a given config. Set `apply_smoot
 18. Assemble trimesh and rotate for printing
 
 ```python
-from compass_web.pipeline import run_pipeline
+from enhancement_geometry.pipeline import run_pipeline
 
 result = run_pipeline(config, verbose=True)
 print(f"Valid volume: {result.is_valid_volume}")
@@ -437,7 +439,7 @@ def run_pipeline_with_retry(
 Run the pipeline; if the result is not a valid volume, automatically retry with different random seeds (`base_seed + attempt × 7`) up to `max_attempts` times. Returns `(result, config_used)` so the caller knows which seed succeeded.
 
 ```python
-from compass_web.pipeline import run_pipeline_with_retry
+from enhancement_geometry.pipeline import run_pipeline_with_retry
 
 result, used_config = run_pipeline_with_retry(config, max_attempts=10)
 if result.is_valid_volume:
@@ -460,7 +462,7 @@ def export_stl(
 Write `result.trimesh_result` to an STL file with a timestamped name (`voronoi_shell_YYYYMMDD_HHMMSS{suffix}.stl`). Creates `export_dir` if it does not exist. Returns the full `Path` of the written file.
 
 ```python
-from compass_web.pipeline import export_stl
+from enhancement_geometry.pipeline import export_stl
 
 stl_path = export_stl(result, "exports", suffix="_v2")
 print(f"Written: {stl_path}")
@@ -507,7 +509,7 @@ After neighbour alignment, restore the exact cutting-plane-axis coordinate for v
 
 ---
 
-## `compass_web/visualization.py`
+## `enhancement_geometry/visualization.py`
 
 PyVista scene construction, camera control, static PNG rendering, and interactive viewer helpers.
 
@@ -520,7 +522,7 @@ def distinct_colors(count: int) -> list[str]
 Return `count` perceptually-distinct hex color strings (e.g. `"#ff6b6b"`) spaced evenly in HSV hue, at 70% saturation and full value. Useful for coloring individual voronoi cells.
 
 ```python
-from compass_web.visualization import distinct_colors
+from enhancement_geometry.visualization import distinct_colors
 
 colors = distinct_colors(12)  # 12 hex strings
 ```
@@ -594,7 +596,7 @@ def add_scene_content(
 Add multiple heterogeneous scene elements to a `pv.Plotter`. Each element is a `(object, kwargs)` pair; `kwargs` are forwarded directly to the corresponding PyVista add method. Empty objects are silently skipped. Line meshes are rendered as tubes automatically.
 
 ```python
-from compass_web.visualization import add_scene_content
+from enhancement_geometry.visualization import add_scene_content
 import pyvista as pv
 
 plotter = pv.Plotter()
@@ -630,7 +632,7 @@ def render_static_scene(
 Render a scene off-screen to a PNG and return the raw bytes. Uses a dark navy background (`#1a1a2e`). Pass `fit_bounds`/`fit_target` to frame the camera on a sub-region while showing the full scene.
 
 ```python
-from compass_web.visualization import render_static_scene
+from enhancement_geometry.visualization import render_static_scene
 from pathlib import Path
 
 png_bytes = render_static_scene(
@@ -693,7 +695,7 @@ def show_mesh_interactive(
 Quick single-mesh interactive viewer. Wraps `display_interactive_scene` with sensible defaults. The default color is a muted purple (`#9b8cff`).
 
 ```python
-from compass_web.visualization import show_mesh_interactive
+from enhancement_geometry.visualization import show_mesh_interactive
 
 show_mesh_interactive(result.generated_surface, title="My Shell")
 ```
@@ -717,14 +719,14 @@ def save_screenshot(
 Render `mesh` off-screen and write a PNG to `path`. Returns the resolved `Path`.
 
 ```python
-from compass_web.visualization import save_screenshot
+from enhancement_geometry.visualization import save_screenshot
 
 save_screenshot(result.generated_surface, "exports/preview.png")
 ```
 
 ---
 
-## `compass_web/lofted_surface_voronoi.py`
+## `enhancement_geometry/lofted_surface_voronoi.py`
 
 Core geometry engine. Contains all low-level surface, voronoi, polyline, and mesh operations.
 

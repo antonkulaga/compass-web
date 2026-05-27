@@ -2,7 +2,14 @@
 
 Generate **3D-printable voronoi shell geometry** from parametric inputs. Each run produces a unique shape driven by radius, spacing, seed, and extrusion parameters, exported as STL.
 
-> **Full API reference:** see [API.md](API.md) for complete documentation of all functions, dataclasses, constants, and CLI options.
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| **[docs/README.md](docs/README.md)** | Documentation index (start here for all guides) |
+| **[docs/API.md](docs/API.md)** | Full API: modules, dataclasses, functions, CLI, config JSON |
+| **[docs/PERFORMANCE.md](docs/PERFORMANCE.md)** | Pipeline profiling and performance optimisations |
+| **[AGENTS.md](AGENTS.md)** | Cursor agent preferences and workspace conventions |
 
 ## Quick start
 
@@ -134,13 +141,9 @@ Constants are defined in `smoothing.py`:
 | `MIN_ANGLE_BETWEEN_SEGMENTS_DEG` | 50 | Target minimum angle between consecutive profile segments at vertices touched by steep intervals |
 | `VERTEX_WIDEN_FACTOR` | 1.03 | Multiplier applied to **both** adjacent spacings when widening an acute vertex |
 
-### Cell classification (post-intersection)
-
-Each cell's intersection curve is analyzed with a best-fit plane and an oriented bounding box in the `(U, V, normal)` frame of that plane.
-
 ### Cell classification
 
-Every cell is classified into one of three categories based on two metrics:
+Each cell's intersection curve is analyzed with a best-fit plane and an oriented bounding box in the `(U, V, normal)` frame of that plane. Every cell is classified into one of three categories based on two metrics:
 
 | Metric | Definition | Purpose |
 |--------|------------|---------|
@@ -183,14 +186,20 @@ These values are defined in `lofted_surface_voronoi.py`:
 ## Project structure
 
 ```
-compass-web/
+enhancement-geometry/
+├── README.md                               # Overview, quick start, CLI, parameters (this file)
+├── AGENTS.md                               # Cursor agent context
+├── docs/
+│   ├── README.md                           # Documentation index
+│   ├── API.md                              # Full API reference
+│   └── PERFORMANCE.md                      # Profiling and optimisations
 ├── pyproject.toml                          # Package config, dependencies, CLI entry point
 ├── data/
 │   ├── lofted_surface_inputs.json          # Default radii and spacing
 │   └── voronoi_points_inputs.json          # Default seed count and random seed
 ├── configs/                                # Saved parameter configs (timestamped JSON)
 ├── exports/                                # Timestamped STL outputs (gitignored)
-├── src/compass_web/
+├── src/enhancement_geometry/
 │   ├── __init__.py                         # Public API exports
 │   ├── lofted_surface_voronoi.py           # Core geometry functions (loft, voronoi, mesh ops)
 │   ├── config.py                           # PipelineConfig dataclass, JSON I/O, config management
@@ -214,7 +223,7 @@ compass-web/
 ## Python API
 
 ```python
-from compass_web import PipelineConfig, run_pipeline, export_stl
+from enhancement_geometry import PipelineConfig, run_pipeline, export_stl
 
 config = PipelineConfig(
     radii=(10, 15, 20, 25, 20, 15, 10, 12),

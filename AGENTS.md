@@ -1,3 +1,5 @@
+Human-readable docs: [docs/README.md](docs/README.md) (API, performance, notebooks).
+
 ## Learned User Preferences
 
 - Notebook cells should be separated by step; do not combine multiple stages in one cell or destroy previous results
@@ -6,7 +8,7 @@
 - Static screenshot cameras must zoom to fit the model tightly; use selection-aware framing, not full-scene bounds
 - When modifying geometry logic, implement in both the Python module and the notebook; test with before-vs-after comparisons
 - JSON config files must be saved inside the `configs/` folder, never outside it
-- The CLI entrypoint command uses "materialize" naming, not "compass-web"
+- The CLI entrypoint command uses "materialize" naming
 - Use `uv run jupyter lab` to launch the notebook; always use `uv run` for commands in this project
 - Allow slider controls to have both drag and click-to-type input for all numeric parameters
 - When adding new pipeline stages, keep existing results intact and add new code cells downstream
@@ -16,7 +18,7 @@
 ## Learned Workspace Facts
 
 - Parametric geometry generator: takes enhancement data from JSON, builds lofted-surface Voronoi 3D geometry
-- Main module: `src/compass_web/lofted_surface_voronoi.py`; CLI: `src/compass_web/cli.py`; pipeline: `src/compass_web/pipeline.py`; config: `src/compass_web/config.py`
+- Main module: `src/enhancement_geometry/lofted_surface_voronoi.py`; CLI: `src/enhancement_geometry/cli.py`; pipeline: `src/enhancement_geometry/pipeline.py`; config: `src/enhancement_geometry/config.py`
 - Primary notebook: `lofted_surface_voronoi_generation.ipynb` — interactive development and visualization interface
 - Geometry uses circles at different Z levels, lofted together, sliced by a YZ plane at x=0, with bounded Voronoi cells
 - Non-uniform scaling applies to X and Y axes only (Z unchanged); pivot is center of initial full loft bounding box

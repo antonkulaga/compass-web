@@ -1,4 +1,4 @@
-"""CLI for the compass-web voronoi shell generator."""
+"""CLI for the enhancement-geometry voronoi shell generator."""
 
 from __future__ import annotations
 
@@ -86,14 +86,14 @@ def generate(
     ] = True,
 ) -> None:
     """Run the full voronoi shell pipeline and export to STL."""
-    from compass_web.config import (
+    from enhancement_geometry.config import (
         PipelineConfig,
         load_pipeline_config,
         load_pipeline_config_from_saved,
         save_pipeline_config,
         validate_geometry_limits,
     )
-    from compass_web.pipeline import export_stl, run_pipeline_with_retry
+    from enhancement_geometry.pipeline import export_stl, run_pipeline_with_retry
 
     if config is not None:
         if not config.exists():
@@ -152,12 +152,12 @@ def generate(
             typer.echo("Config identical to existing, not saved.")
 
     if screenshot is not None:
-        from compass_web.visualization import save_screenshot
+        from enhancement_geometry.visualization import save_screenshot
         save_screenshot(result.generated_surface, screenshot)
         typer.echo(f"Screenshot saved: {screenshot}")
 
     if viewer:
-        from compass_web.visualization import show_mesh_interactive
+        from enhancement_geometry.visualization import show_mesh_interactive
         typer.echo("Opening interactive viewer (close window to continue)...")
         show_mesh_interactive(result.generated_surface, title="Voronoi Shell — CLI")
 
@@ -185,7 +185,7 @@ def list_configs(
     ] = Path("configs"),
 ) -> None:
     """List all saved config snapshots."""
-    from compass_web.config import list_saved_configs
+    from enhancement_geometry.config import list_saved_configs
 
     if not configs_dir.exists():
         typer.echo(f"Configs directory not found: {configs_dir}", err=True)
@@ -210,7 +210,7 @@ def _build_config_from_options(
     scale_x: float,
     scale_y: float,
 ) -> "PipelineConfig":
-    from compass_web.config import PipelineConfig, validate_geometry_limits
+    from enhancement_geometry.config import PipelineConfig, validate_geometry_limits
 
     radii_values = tuple(float(v.strip()) for v in radii.split(","))
     if len(radii_values) != 8:
@@ -266,7 +266,7 @@ def new_config(
     ] = Path("configs"),
 ) -> None:
     """Create a new config and save it into configs/ with a timestamp."""
-    from compass_web.config import save_pipeline_config
+    from enhancement_geometry.config import save_pipeline_config
 
     cfg = _build_config_from_options(
         radii, z_increment, seed_count, random_seed, extrusion, scale_x, scale_y,
@@ -341,8 +341,8 @@ def run(
     ] = True,
 ) -> None:
     """Create a config from parameters, save it, and run the pipeline in one step."""
-    from compass_web.config import save_pipeline_config
-    from compass_web.pipeline import export_stl, run_pipeline_with_retry
+    from enhancement_geometry.config import save_pipeline_config
+    from enhancement_geometry.pipeline import export_stl, run_pipeline_with_retry
 
     cfg = _build_config_from_options(
         radii, z_increment, seed_count, random_seed, extrusion, scale_x, scale_y,
@@ -374,12 +374,12 @@ def run(
             typer.echo(f"Retry config saved: {retry_saved}")
 
     if screenshot is not None:
-        from compass_web.visualization import save_screenshot
+        from enhancement_geometry.visualization import save_screenshot
         save_screenshot(result.generated_surface, screenshot)
         typer.echo(f"Screenshot saved: {screenshot}")
 
     if viewer:
-        from compass_web.visualization import show_mesh_interactive
+        from enhancement_geometry.visualization import show_mesh_interactive
         typer.echo("Opening interactive viewer (close window to continue)...")
         show_mesh_interactive(result.generated_surface, title="Voronoi Shell")
 
@@ -402,7 +402,7 @@ def view(
 
     import pyvista as pv
     mesh = pv.read(str(stl_path))
-    from compass_web.visualization import show_mesh_interactive
+    from enhancement_geometry.visualization import show_mesh_interactive
     typer.echo(f"Opening viewer for {stl_path} ({mesh.n_points} points, {mesh.n_cells} faces)...")
     show_mesh_interactive(mesh, title=title)
 
